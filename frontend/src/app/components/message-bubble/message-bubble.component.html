@@ -1,0 +1,39 @@
+<div class="bubble-row" [class.user-row]="isUser" [class.assistant-row]="isAssistant">
+
+  <!-- Assistant avatar -->
+  <div class="avatar assistant-avatar" *ngIf="isAssistant">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14H11v-4h2zm0-6H11V8h2z"/>
+    </svg>
+  </div>
+
+  <!-- Bubble -->
+  <div class="bubble-wrapper">
+    <div
+      class="bubble"
+      [class.user-bubble]="isUser"
+      [class.assistant-bubble]="isAssistant"
+      [class.pending-bubble]="isPending"
+    >
+      <!-- Typing indicator -->
+      <div class="typing-dots" *ngIf="isPending">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- Message text -->
+      <p class="bubble-text" *ngIf="!isPending">{{ message.content }}</p>
+    </div>
+
+    <span class="bubble-time" *ngIf="!isPending">
+      {{ message.timestamp | date: 'HH:mm' }}
+    </span>
+  </div>
+
+  <!-- User avatar -->
+  <div class="avatar user-avatar" *ngIf="isUser">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+      <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+    </svg>
+  </div>
+
+</div>
